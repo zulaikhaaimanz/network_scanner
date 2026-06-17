@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Network Scanner</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Network Scanner</h1>
+<div class="network-badge">
+    Connected Network: {{ wifi_name }}
+</div>
+<p>Discover active devices on your local network</p>
+
+<form method="POST">
+
+<button type="submit">
+
+Scan Network
+
+</button>
+
+</form>
+
+{% if devices %}
+
+<h2>Scan Results</h2>
+
+<h3>Total Devices Found: {{ devices|length }}</h3>
+
+<table>
+
+<tr>
+<th>IP Address</th>
+<th>Device Name</th>
+<th>Status</th>
+</tr>
+
+{% for device in devices %}
+
+<tr>
+<td>{{ device.ip }}</td>
+<td>{{ device.hostname }}</td>
+<td class="active">Online</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
